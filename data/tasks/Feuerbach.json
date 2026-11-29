@@ -1,0 +1,14 @@
+{
+  "slug": "Feuerbach",
+  "issue": "TuriMath/feuerbach-theorem#1",
+  "tier": 2,
+  "source": "Wikipedia, Feuerbach point (lead and section Construction, copied 2026-11-29); Wiedijk, Formalizing 100 Theorems, item 29",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 1},
+  "mathlib_lemmas": ["Affine.Simplex.excenterWeightsUnnorm", "Affine.Simplex.height_pos", "Affine.Simplex.inner_vsub_altitudeFoot_vsub_altitudeFoot_eq_zero", "Affine.Simplex.altitudeFoot_mem_affineSpan_image_compl", "Affine.Simplex.sum_excenterWeightsUnnorm_singleton_pos", "Affine.Simplex.ExcenterExists.excenter_map", "Affine.Simplex.exradius_map", "Affine.Simplex.ninePointCircle_map", "Affine.Simplex.faceOppositeCentroid_mem_ninePointCircle", "Affine.Simplex.faceOppositeCentroid_eq_affineCombination", "Affine.Simplex.circumradius_pos", "Finset.affineCombination_eq_linear_combination", "stdOrthonormalBasis", "AffineIsometryEquiv.vaddConst", "Real.sq_sqrt", "Real.sqrt_pos"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Mathlib has no Feuerbach, so the proof proves the coordinate statement B and transfers it with the locked equivalence (main := equiv.mpr statementB). Core: |N P|^2 = (rho - ea*eb*ec*r)^2 for the circle touching the side lines with signs (ea,eb,ec). With signed sides alpha = ea*a etc. this is one polynomial identity modulo alpha^2 = a^2, beta^2 = b^2, gamma^2 = c^2, in coordinates relative to A. Its linear_combination certificate (quotients of degree ~6) was found with sympy (Groebner reduction) and checked by Lean's ring. rho*4|D| = abc and the nine-point centre come from the midpoint equations. Tangency: centres at distance k != 0 with r2^2 = (r1-k)^2 gives exactly one common point (k = rho + r for excircles, rho - r for the incircle). rho = r forces equilateral via Heron and (x+y)(y+z)(z+x) >= 8xyz. Worked on the first prove attempt; the only fiddly part was keeping |D| and the signs out of the polynomial step."
+}
