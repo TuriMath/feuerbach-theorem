@@ -2,3 +2,4 @@
 import Theorems.Feuerbach.A
 import Theorems.Feuerbach.B
 import Theorems.Feuerbach.Equiv
+import Theorems.Feuerbach.Proof
