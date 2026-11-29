@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+05927f08f45538f9aa097a54fc8d12a8e616ecf6460256dccc6fb48eba6871d6  Theorems/Feuerbach/A.lean
+7481e58bbd1a06c7d13cefad43f6e87302d1f6b62f2d3038a7f6bf29673194c0  Theorems/Feuerbach/B.lean
+ac4fcecc83423cb37161c1cc6353bffb9fd2a8c814a201f585fd4c4ef7b78796  Theorems/Feuerbach/Equiv.lean
