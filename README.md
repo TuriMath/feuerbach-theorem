@@ -1,27 +1,20 @@
-# <Theorem name>
+# Feuerbach's theorem
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+The nine-point circle of a triangle is tangent to its incircle and its three excircles.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Feuerbach point"; Freek Wiedijk, *Formalizing 100 Theorems*, item 29.
+**Status:** verified, Tier 2.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/Feuerbach/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+Mathlib has no Feuerbach, so the proof proves the coordinate statement B and transfers it with the locked equivalence (main := equiv.mpr statementB). Core: |N P|^2 = (rho - ea*eb*ec*r)^2 for the circle touching the side lines with signs (ea,eb,ec). With signed sides alpha = ea*a etc. this is one polynomial identity modulo alpha^2 = a^2, beta^2 = b^2, gamma^2 = c^2, in coordinates relative to A. Its linear_combination certificate (quotients of degree ~6) was found with sympy (Groebner reduction) and checked by Lean's ring. rho*4|D| = abc and the nine-point centre come from the midpoint equations. Tangency: centres at distance k != 0 with r2^2 = (r1-k)^2 gives exactly one common point (k = rho + r for excircles, rho - r for the incircle). rho = r forces equilateral via Heron and (x+y)(y+z)(z+x) >= 8xyz. Worked on the first prove attempt; the only fiddly part was keeping |D| and the signs out of the polynomial step.
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
-
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +22,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
