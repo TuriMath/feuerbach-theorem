@@ -1,13 +1,13 @@
 # Feuerbach's theorem
 
-The nine-point circle of a triangle is tangent to its incircle and its three excircles.
+For every triangle, the nine-point circle is tangent to the three excircles; if the triangle is not equilateral, it is also internally tangent to the incircle. (In an equilateral triangle the nine-point circle coincides with the incircle.)
 
 **Source:** Wikipedia, "Feuerbach point"; Freek Wiedijk, *Formalizing 100 Theorems*, item 29.
 **Status:** verified, Tier 2.
 
 ## What is checked
 
-`Theorems/Feuerbach/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`Theorems/Feuerbach/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms. The gate rejects any `sorry`, `admit` or extra axiom, a `main` that does not state `A.Statement`, and changes to locked files.
 `A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
 ## Proof
